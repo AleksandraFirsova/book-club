@@ -3,6 +3,8 @@ import json
 
 class AuthApi:
     REGISTER_URL = "/auth-api/api/v3/flows/executor/book-club-registration/"
+    LOGIN_FLOW_URL = "/auth-api/api/v3/flows/executor/default-authentication-flow/"
+    AUTHORIZE_URL = "/api/v1/auth/authorize-url"
 
     def __init__(self, request_context):
         self.request_context = request_context

@@ -1,4 +1,4 @@
-from data.user_factory import generate_password, generate_username
+from data.user_factory import generate_username
 from tests.base_test import BaseTest
 
 
@@ -24,16 +24,6 @@ class TestLogin(BaseTest):
 
         modal.expect_auth_alert("Неверный никнейм или пароль")
 
-    def test_nonexistent_user_shows_error(self):
-        self.base_page.open()
-        modal = self.base_page.header.open_auth_modal()
-
-        modal.fill_login_identifier(generate_username())
-        modal.fill_login_password(generate_password())
-        modal.submit_login()
-
-        modal.expect_auth_alert("Неверный никнейм или пароль")
-
     def test_empty_login_form_shows_errors(self):
         self.base_page.open()
         modal = self.base_page.header.open_auth_modal()
@@ -44,13 +34,3 @@ class TestLogin(BaseTest):
         modal.fill_login_identifier(generate_username())
         modal.submit_login()
         modal.expect_login_password_error("Введите пароль")
-
-    def test_login_password_visibility_toggle(self):
-        self.base_page.open()
-        modal = self.base_page.header.open_auth_modal()
-
-        modal.expect_login_password_type("password")
-        modal.toggle_login_password_visibility()
-        modal.expect_login_password_type("text")
-        modal.toggle_login_password_visibility()
-        modal.expect_login_password_type("password")

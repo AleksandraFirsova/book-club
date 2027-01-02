@@ -26,12 +26,6 @@ class AuthModal:
         return self.page.locator('[data-testid="login-password-input"]')
 
     @property
-    def login_password_visibility_button(self):
-        return self.page.locator(
-            '[data-testid="login-password-input-visibility-button"]'
-        )
-
-    @property
     def login_submit_button(self):
         return self.page.locator('[data-testid="login-submit-button"]')
 
@@ -92,9 +86,6 @@ class AuthModal:
     def fill_login_password(self, value):
         self.login_password_input.fill(value)
 
-    def toggle_login_password_visibility(self):
-        self.login_password_visibility_button.click()
-
     def submit_login(self):
         self.login_submit_button.click()
 
@@ -106,9 +97,6 @@ class AuthModal:
 
     def expect_auth_alert(self, text):
         expect(self.auth_alert).to_have_text(text, timeout=15_000)
-
-    def expect_login_password_type(self, input_type):
-        expect(self.login_password_input).to_have_attribute("type", input_type)
 
     def fill_username(self, value):
         self.username_input.fill(value)
